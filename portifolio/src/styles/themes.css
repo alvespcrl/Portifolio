@@ -1,0 +1,65 @@
+/* Fonte para o tema Pokémon (opcional/carregada do Google Fonts) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap');
+
+/* --- TEMA ESCLARO (Padrão) --- */
+:root,
+[data-theme="escuro"] {
+  --bg-primary: #0b1020;
+  --bg-card: #141b34;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent: #4f7cff;
+  --border-color: #1e293b;
+  --font-family: 'Inter', sans-serif;
+  --font-title: 'Inter', sans-serif;
+  --border-radius: 12px;
+  --border-width: 1px;
+}
+
+/* --- TEMA CLARO --- */
+[data-theme="claro"] {
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --accent: #2563eb;
+  --border-color: #e2e8f0;
+  --font-family: 'Inter', sans-serif;
+  --font-title: 'Inter', sans-serif;
+  --border-radius: 12px;
+  --border-width: 1px;
+}
+
+/* --- TEMA POKÉMON / COBBLEMON --- */
+[data-theme="pokemon"] {
+  --bg-primary: #1a1c2c;
+  --bg-card: #262b44;
+  --text-primary: #f4f4f4;
+  --text-secondary: #ffcd75;
+  --accent: #ffcb05; /* Amarelo Pikachu */
+  --border-color: #ff3864; /* Vermelho Pokebola */
+  --font-family: 'Inter', sans-serif;
+  --font-title: 'Press Start 2P', monospace;
+  --border-radius: 0px; /* Estilo Pixel / Bloco */
+  --border-width: 3px;
+}
+
+/* --- Estilos Globais Base --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  color: var(--accent);
+}
