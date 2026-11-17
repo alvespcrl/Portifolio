@@ -14,6 +14,8 @@
   --font-title: 'Inter', sans-serif;
   --border-radius: 12px;
   --border-width: 1px;
+  --avatar-radius: 50%;
+  --danger: #f87171;
 }
 
 /* --- TEMA CLARO --- */
@@ -28,6 +30,8 @@
   --font-title: 'Inter', sans-serif;
   --border-radius: 12px;
   --border-width: 1px;
+  --avatar-radius: 50%;
+  --danger: #dc2626;
 }
 
 /* --- TEMA POKÉMON / COBBLEMON --- */
@@ -42,6 +46,8 @@
   --font-title: 'Press Start 2P', monospace;
   --border-radius: 0px; /* Estilo Pixel / Bloco */
   --border-width: 3px;
+  --avatar-radius: 0;
+  --danger: #ff3864;
 }
 
 /* --- Estilos Globais Base --- */
