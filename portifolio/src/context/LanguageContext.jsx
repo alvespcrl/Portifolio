@@ -29,7 +29,10 @@ export function LanguageProvider({ children }) {
     let current = translations[language];
     for (const key of keys) {
       if (current && current[key] !== undefined) current = current[key];
-      else return path;
+      else {
+        if (import.meta.env.DEV) console.warn('i18n: chave ausente:', path);
+        return path;
+      }
     }
     return current;
   };

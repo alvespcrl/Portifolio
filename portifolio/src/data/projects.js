@@ -20,7 +20,7 @@ export const projects = [
       en: 'This site: themes, two languages and automatic deployment.',
     },
     tech: ['React', 'Vite', 'React Router', 'CSS'],
-    repo: 'https://github.com/alvespcrl/NOME-DO-REPOSITORIO',
+    repo: 'https://github.com/alvespcrl/Portifolio',
     image: '/projects/portfolio.png',
   },
 ];

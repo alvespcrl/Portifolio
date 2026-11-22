@@ -5,20 +5,25 @@ export const about = {
     pt: 'Estudante de Engenharia de Software',
     en: 'Software Engineering Student',
   },
+  focus: [
+    { pt: 'Back-end', en: 'Back-end' },
+    { pt: 'APIs e bancos de dados', en: 'APIs and databases' },
+    { pt: 'Java e orientação a objetos', en: 'Java and object-oriented programming' },
+    { pt: 'Modelagem UML', en: 'UML modeling' },
+    { pt: 'React', en: 'React' },
+  ],
   summary: {
     pt: [
       'Sou estudante de Engenharia de Software na PUC Minas e Técnico em Informática pelo Senac Minas. Meu foco é desenvolvimento de software, com interesse especial em back-end: lógica de sistemas, bancos de dados e APIs.',
-      'No projeto ANUBIS, uma solução de hardware e software para pessoas com deficiência visual, fui responsável pela lógica do sistema, pelo backend e pela integração com o banco de dados. Hoje estudo Java, orientação a objetos, modelagem UML e React.',
     ],
     en: [
       "I'm a Software Engineering student at PUC Minas with a technical degree in Computer Science from Senac Minas. My focus is software development, with a special interest in back-end: system logic, databases and APIs.",
-      'In the ANUBIS project, a hardware and software solution for visually impaired people, I was responsible for the system logic, the backend and the database integration. Today I study Java, object-oriented programming, UML modeling and React.',
     ],
   },
   skills: [
     { id: 'lang', group: { pt: 'Linguagens', en: 'Languages' }, items: ['Java', 'Python', 'JavaScript', 'C#'] },
     { id: 'web', group: { pt: 'Web e dados', en: 'Web & data' }, items: ['React', 'HTML', 'CSS', 'SQL'] },
-    { id: 'tools', group: { pt: 'Ferramentas', en: 'Tools' }, items: ['Git', 'GitHub', 'Linux', 'UML'] },
+    { id: 'tools', group: { pt: 'Ferramentas', en: 'Tools' }, items: ['Git', 'GitHub', 'Linux', 'Docker'] },
   ],
   education: [
     {
@@ -36,10 +41,15 @@ export const about = {
       end: '2025-12',
     },
   ],
+  courses: [
+    { id: 'english', name: { pt: 'Inglês Intermediário', en: 'Intermediate English' }, org: 'Ensinext' },
+    { id: 'computing', name: { pt: 'Informática Básica', en: 'Basic Computing' }, org: 'Senac Minas' },
+  ],
+  siteStack: ['React', 'Vite', 'React Router', 'CSS', 'EmailJS', 'Vercel'],
   links: {
     github: 'https://github.com/alvespcrl',
     linkedin: 'https://www.linkedin.com/in/gustavo-alves-sousa',
     email: 'galvescsousa@gmail.com',
-    whatsapp: 'https://wa.me/5531994575620', 
+    whatsapp: 'https://wa.me/5531994575620',
   },
 };

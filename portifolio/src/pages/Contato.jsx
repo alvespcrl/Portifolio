@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
-import { Mail } from 'lucide-react';
+import { Check, Copy, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { about } from '../data/about';
 import { validateContact } from '../utils/validateContact';
@@ -75,8 +75,8 @@ export default function Contato() {
   };
 
   return (
-    <section className="contact">
-      <h1>{t('contact.title')}</h1>
+    <section id="contato" className="block contact">
+      <h2 className="block-title">{t('contact.title')}</h2>
       <p>{t('contact.intro')}</p>
 
       <ul className="channels" aria-label={t('contact.channels')}>
@@ -85,10 +85,10 @@ export default function Contato() {
             <Mail aria-hidden="true" /> {t('contact.email')}
           </a>
         </li>
-        {/* NOVO: botão de copiar, logo depois do item do e-mail */}
         <li>
-          <button type="button" className="btn" onClick={copyEmail}>
-            <Mail aria-hidden="true" /> {copied ? t('contact.copied') : t('contact.copy')}
+          <button type="button" className="btn btn-outline" onClick={copyEmail}>
+            {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{' '}
+            {copied ? t('contact.copied') : t('contact.copy')}
           </button>
         </li>
         {about.links.whatsapp && (
@@ -111,7 +111,7 @@ export default function Contato() {
       </ul>
 
       <form className="card form" onSubmit={handleSubmit} noValidate>
-        <h2>{t('contact.form')}</h2>
+        <h3>{t('contact.form')}</h3>
 
         <Field
           id="name"

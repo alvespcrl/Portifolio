@@ -1,23 +1,37 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfólio de Gustavo Alves, estudante de Engenharia de Software" />
-    <title>Gustavo Alves | Portfólio</title>
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (['escuro', 'claro', 'pokemon'].indexOf(t) !== -1) {
-            document.documentElement.dataset.theme = t;
-          }
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfólio de Gustavo Alves, estudante de Engenharia de Software" />
+  <title>Gustavo Alves | Portfólio</title>
+  <meta name="theme-color" content="#0b1020" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gustavo Alves | Portfólio" />
+  <meta property="og:description" content="Estudante de Engenharia de Software. Projetos, experiências e contato." />
+  <meta property="og:image" content="https://alves-dev.vercel.app/projects/foto-gustavo.jpg" />
+  <link rel="icon" href="/projects/foto-gustavo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (['escuro', 'claro', 'pokemon'].indexOf(t) !== -1) {
+          document.documentElement.dataset.theme = t;
+        }
+      } catch (e) { }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>
