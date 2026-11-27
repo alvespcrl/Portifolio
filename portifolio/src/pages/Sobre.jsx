@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { Briefcase, FolderKanban, GraduationCap, Hourglass, Languages, Layers, MonitorSmartphone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -52,8 +51,8 @@ export default function Sobre() {
           <p className="status">{t('about.status')}</p>
 
           <div className="actions">
-            <Link className="btn" to="/projetos">{t('about.ctaProjects')}</Link>
-            <Link className="btn" to="/contato">{t('about.ctaContact')}</Link>
+            <a className="btn" href="#projetos">{t('about.ctaProjects')}</a>
+            <a className="btn" href="#contato">{t('about.ctaContact')}</a>
             <a className="btn btn-outline" href={about.links.github} target="_blank" rel="noopener noreferrer">
               <FaGithub aria-hidden="true" /> GitHub
             </a>

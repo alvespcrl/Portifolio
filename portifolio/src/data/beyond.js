@@ -12,7 +12,6 @@ export const beyond = {
   games: [
     {
       id: 'r6',
-      cover: '/games/r6.jpg',
       name: 'Rainbow Six Siege',
       platforms: ['PS4', 'PC'],
       hours: 3448,
@@ -22,7 +21,6 @@ export const beyond = {
     },
     {
       id: 'fortnite',
-      cover: '/games/fortnite.jpg',
       name: 'Fortnite',
       platforms: ['PS4'],
       hours: 1500,
@@ -32,7 +30,6 @@ export const beyond = {
     },
     {
       id: 'minecraft',
-      cover: '/games/minecraft.jpg',
       name: 'Minecraft',
       platforms: ['PS4', 'PC'],
       hours: 1050,
@@ -42,7 +39,6 @@ export const beyond = {
     },
     {
       id: 'rocket-league',
-      cover: '/games/rocket-league.jpg',
       name: 'Rocket League',
       platforms: ['PS4', 'PC'],
       hours: 950,
@@ -52,7 +48,6 @@ export const beyond = {
     },
     {
       id: 'stardew',
-      cover: '/games/stardew.jpg',
       name: 'Stardew Valley',
       platforms: ['PC'],
       hours: 400,
@@ -63,21 +58,27 @@ export const beyond = {
   ],
 
   // Música. playlists = códigos das playlists PÚBLICAS do Spotify
+    // Música: cada grupo mostra até 3 prévias (30 s) por artista, buscadas automaticamente.
   music: {
-    genres: [],
-    artists: [
-      'LEALL', "Racionais MC's", '509-E', 'Derxan', 'Djonga', 'Yung Vegan', "BK'",
-      'Kamaitachi', 'Raul Seixas', 'Djavan', 'Chico Buarque', 'Jorge Ben Jor', 'Legião Urbana',
-    ],
-    playlists: [
-      '5C5VOVW4rLKplOaIdR6J1U',
-      '0klz2BFRV5w0wXEACHDpQI',
-      '7eG7MocDCyvlJRJKDeksFG',
-      '6ZQNqrxvzkAnfkWgWbJcKO',
+    groups: [
+      {
+        id: 'rap',
+        title: { pt: 'Rap e Hip-hop', en: 'Rap & Hip-hop' },
+        artists: [ "Racionais MC's", '509-E', 'Derxan', 'Djonga', 'LEALL','Yung Vegan'],
+      },
+      {
+        id: 'mpb',
+        title: { pt: 'MPB', en: 'MPB' },
+        artists: ['Djavan', 'Chico Buarque', 'Jorge Ben Jor', 'Sidney Magal', 'Ney Matogrosso', 'Jorge Vercillo' ],
+      },
+      {
+        id: 'rock',
+        title: { pt: 'Rock nacional', en: 'Brazilian rock' },
+        artists: ['Raul Seixas', 'Legião Urbana', 'Charlie Brown Jr.', 'Cássia Eller', 'Engenheiros do Hawaii', 'O Rappa'],
+      },
     ],
   },
 
-  // Outros interesses (chips). Ex.: ['Xadrez', 'Futebol']
   interests: [],
 
   // Times Pokémon (números da Pokédex). São EXEMPLOS: troque pelos seus (até 6 por time).

@@ -1,5 +1,5 @@
 const BASE = 'https://pokeapi.co/api/v2/pokemon';
-const CACHE_VERSION = 'v4'; // mude o número se alterar o formato guardado
+const CACHE_VERSION = 'v5'; // mude o número se alterar o formato guardado
 
 export async function getPokemon(id) {
   const key = `poke:${CACHE_VERSION}:${id}`;
@@ -20,11 +20,17 @@ export async function getPokemon(id) {
   const sprite = animated?.front_default ?? data.sprites.front_default ?? artwork?.front_default ?? null;
   const spriteShiny = animated?.front_shiny ?? data.sprites.front_shiny ?? artwork?.front_shiny ?? sprite;
 
+  // animated = sprite pixelado animado | static = sprite parado | artwork = ilustração grande
+  let spriteKind = 'none';
+  if (animated?.front_default) spriteKind = 'animated';
+  else if (data.sprites.front_default) spriteKind = 'static';
+  else if (artwork?.front_default) spriteKind = 'artwork';
   const pokemon = {
     id: data.id,
     name: data.name,
     sprite,
     spriteShiny,
+    spriteKind,
     types: data.types.map((item) => item.type.name),
     stats: { hp: stat('hp'), attack: stat('attack'), defense: stat('defense'), speed: stat('speed') },
     total: data.stats.reduce((sum, item) => sum + item.base_stat, 0),

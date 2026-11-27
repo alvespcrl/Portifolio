@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { FaDesktop, FaPlaystation, FaTrophy } from 'react-icons/fa6';
+import {
+  FaCarSide, FaCrosshairs, FaCube, FaDesktop, FaParachuteBox, FaPlaystation, FaSeedling, FaTrophy,
+} from 'react-icons/fa6';
 import { Clock, Gamepad2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { beyond } from '../data/beyond';
@@ -9,6 +11,16 @@ import CountUp from './CountUp';
 
 const PLATFORM_ICONS = { PC: FaDesktop, PS4: FaPlaystation, PS5: FaPlaystation };
 
+
+// ícone da capa de cada jogo (pelo id em beyond.js)
+const GAME_ICONS = {
+  r6: FaCrosshairs,
+  fortnite: FaParachuteBox,
+  minecraft: FaCube,
+  'rocket-league': FaCarSide,
+  stardew: FaSeedling,
+};
+
 // troféus calculados pelas horas (mesma lógica dos troféus do PlayStation)
 const TROPHIES = [
   { id: 'gold', min: 3000 },
@@ -16,16 +28,20 @@ const TROPHIES = [
   { id: 'bronze', min: 400 },
 ];
 
-// capa do jogo: imagem (se existir) ou a inicial do nome
+// capa do jogo: imagem (se você colocar "cover"), senão um desenho com ícone
 function GameCover({ game }) {
   const [failed, setFailed] = useState(false);
+  const Icon = GAME_ICONS[game.id];
 
   return (
     <div className="rank-cover" aria-hidden="true">
       {game.cover && !failed ? (
         <img src={game.cover} alt="" loading="lazy" onError={() => setFailed(true)} />
       ) : (
-        <span>{game.name.slice(0, 1)}</span>
+        <>
+          <span className="cover-initial">{game.name.slice(0, 1)}</span>
+          {Icon ? <Icon className="cover-icon" /> : null}
+        </>
       )}
     </div>
   );
@@ -114,7 +130,6 @@ export default function GamesRanking() {
           );
         })}
       </ol>
-      {sorted.some((g) => g.cover) && <p className="covers-credit">{t('beyond.coversCredit')}</p>}
     </div>
   );
 }

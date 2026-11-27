@@ -14,7 +14,7 @@ function playCry(url) {
   if (!url) return;
   try {
     const audio = new Audio(url);
-    audio.volume = 0.35;
+    audio.volume = 0.15;
     audio.play().catch(() => {});
   } catch { /* sem áudio */ }
 }
@@ -105,7 +105,7 @@ export default function PokemonTeam() {
               aria-pressed={selected === p.id}
             >
               <span className="slot-number">#{p.id}</span>
-              <img src={shiny ? p.spriteShiny : p.sprite} alt="" width="96" height="96" />
+              <img className={`sprite sprite-${p.spriteKind}`} src={shiny ? p.spriteShiny : p.sprite} alt="" width="96" height="96" />
               <span className="slot-name">{capitalize(p.name)}</span>
               <span className="type-list">
                 {p.types.map((type) => (

@@ -9,6 +9,7 @@ import ScrollProgress from './ScrollProgress';
 import CardSpotlight from './CardSpotlight';
 import ThemeSwitcher from './ThemeSwitcher';
 import { useScrollSpy } from '../hooks/useScrollSpy';
+import PokemonScene from './PokemonScene';
 
 const SECTIONS = [
   { id: 'sobre', label: 'nav.about' },
@@ -36,6 +37,7 @@ export default function Layout() {
       <ScrollToTop />
       <ScrollProgress />
       <CardSpotlight />
+      {theme === 'pokemon' && <PokemonScene />}
       <a className="skip-link" href="#conteudo">{t('a11y.skip')}</a>
 
       <header className="header">
