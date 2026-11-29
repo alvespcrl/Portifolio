@@ -1,7 +1,3 @@
-import { useEffect, useState } from 'react';
-import { beyond } from '../data/beyond';
-import { getPokemon } from '../services/pokeService';
-
 // formas em pixel art (cada letra do caminho SVG é um bloco de 1 pixel)
 const MOON = 'M6 0h4v1h-4zM4 1h8v1h-8zM2 2h12v1h-12zM2 3h12v1h-12zM1 4h14v1h-14zM1 5h14v1h-14zM0 6h16v1h-16zM0 7h16v1h-16zM0 8h16v1h-16zM0 9h16v1h-16zM1 10h14v1h-14zM1 11h14v1h-14zM2 12h12v1h-12zM2 13h12v1h-12zM4 14h8v1h-8zM6 15h4v1h-4z';
 const CRATERS = 'M4 4h3v2h-3z M9 9h4v3h-4z M5 10h2v2h-2z M10 4h2v2h-2z';
@@ -17,77 +13,68 @@ const CLOUDS = [
   { top: 14, size: 96, dur: 170, delay: -60 },
 ];
 
-function Walkers() {
-  const [sprites, setSprites] = useState([]);
+// vagalumes: posição (%), altura (% da base), distância percorrida e tempos
+const FIREFLIES = [
+  { left: 6, bottom: 14, dx: 40, dy: -30, dur: 9, delay: 0 },
+  { left: 14, bottom: 26, dx: -30, dy: 24, dur: 12, delay: -3 },
+  { left: 23, bottom: 18, dx: 36, dy: -20, dur: 10, delay: -6 },
+  { left: 31, bottom: 30, dx: -24, dy: -26, dur: 14, delay: -2 },
+  { left: 42, bottom: 16, dx: 30, dy: 28, dur: 11, delay: -8 },
+  { left: 55, bottom: 24, dx: -40, dy: -18, dur: 13, delay: -5 },
+  { left: 64, bottom: 15, dx: 26, dy: -32, dur: 9, delay: -1 },
+  { left: 72, bottom: 28, dx: -28, dy: 22, dur: 12, delay: -7 },
+  { left: 81, bottom: 19, dx: 34, dy: -24, dur: 10, delay: -4 },
+  { left: 89, bottom: 27, dx: -36, dy: 26, dur: 14, delay: -9 },
+  { left: 95, bottom: 17, dx: -22, dy: -30, dur: 11, delay: -2 },
+];
 
-  useEffect(() => {
-    let cancelled = false;
-    Promise.allSettled(beyond.pokemonTeams[0].ids.map((id) => getPokemon(id))).then((results) => {
-      if (cancelled) return;
-      setSprites(
-        results
-          .filter((r) => r.status === 'fulfilled' && r.value.sprite && r.value.spriteKind !== 'artwork')
-          .map((r) => r.value),
-      );
-    });
-    return () => { cancelled = true; };
-  }, []);
-
-  return (
-    <div className="parade" aria-hidden="true">
-      {sprites.map((p, i) => (
-        <div
-          key={p.id}
-          className={`walker ${i % 2 ? 'to-left' : 'to-right'}`}
-          style={{ '--dur': `${36 + i * 8}s`, '--delay': `${-i * 9}s`, '--lift': `${(i % 3) * 6}px` }}
-        >
-          <span className="flip"><img src={p.sprite} alt="" /></span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// Fundo do tema Pokémon: céu noturno, lua, nuvens, floresta de pinheiros e a equipe andando.
+// Fundo do tema Pokémon: céu noturno, lua, nuvens, estrela cadente, pinheiros e vagalumes.
 export default function PokemonScene() {
   return (
-    <>
-      <div className="scene" aria-hidden="true">
-        <svg className="scene-moon" viewBox="0 0 16 16" shapeRendering="crispEdges">
-          <path d={MOON} fill="#f4efc3" />
-          <path d={CRATERS} fill="#d6cf96" />
-        </svg>
+    <div className="scene" aria-hidden="true">
+      <span className="shooting-star" />
 
-        {CLOUDS.map((c, i) => (
-          <svg
-            key={i}
-            className="scene-cloud"
-            viewBox="0 0 24 7"
-            shapeRendering="crispEdges"
-            style={{ top: `${c.top}%`, width: c.size, height: (c.size * 7) / 24, '--dur': `${c.dur}s`, '--delay': `${c.delay}s` }}
-          >
-            <path d={CLOUD} />
-          </svg>
-        ))}
+      <svg className="scene-moon" viewBox="0 0 16 16" shapeRendering="crispEdges">
+        <path d={MOON} fill="#f4efc3" />
+        <path d={CRATERS} fill="#d6cf96" />
+      </svg>
 
-        <svg className="scene-trees back" width="100%" height="63" shapeRendering="crispEdges">
-          <defs>
-            <pattern id="trees-back" width="56" height="21" patternUnits="userSpaceOnUse" patternTransform="translate(-20 0) scale(3)">
-              <path d={TREES_BACK} fill="#161b36" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#trees-back)" />
+      {CLOUDS.map((c, i) => (
+        <svg
+          key={i}
+          className="scene-cloud"
+          viewBox="0 0 24 7"
+          shapeRendering="crispEdges"
+          style={{ top: `${c.top}%`, width: c.size, height: (c.size * 7) / 24, '--dur': `${c.dur}s`, '--delay': `${c.delay}s` }}
+        >
+          <path d={CLOUD} />
         </svg>
-        <svg className="scene-trees front" width="100%" height="48" shapeRendering="crispEdges">
-          <defs>
-            <pattern id="trees-front" width="56" height="16" patternUnits="userSpaceOnUse" patternTransform="scale(3)">
-              <path d={TREES_FRONT} fill="#0b0f22" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#trees-front)" />
-        </svg>
-      </div>
-      <Walkers />
-    </>
+      ))}
+
+      <svg className="scene-trees back" width="100%" height="63" shapeRendering="crispEdges">
+        <defs>
+          <pattern id="trees-back" width="56" height="21" patternUnits="userSpaceOnUse" patternTransform="translate(-20 0) scale(3)">
+            <path d={TREES_BACK} fill="#161b36" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#trees-back)" />
+      </svg>
+      <svg className="scene-trees front" width="100%" height="48" shapeRendering="crispEdges">
+        <defs>
+          <pattern id="trees-front" width="56" height="16" patternUnits="userSpaceOnUse" patternTransform="scale(3)">
+            <path d={TREES_FRONT} fill="#0b0f22" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#trees-front)" />
+      </svg>
+
+      {FIREFLIES.map((f, i) => (
+        <span
+          key={i}
+          className="firefly"
+          style={{ left: `${f.left}%`, bottom: `${f.bottom}%`, '--dx': `${f.dx}px`, '--dy': `${f.dy}px`, '--dur': `${f.dur}s`, '--delay': `${f.delay}s` }}
+        />
+      ))}
+    </div>
   );
 }

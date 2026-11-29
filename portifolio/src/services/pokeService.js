@@ -1,5 +1,5 @@
 const BASE = 'https://pokeapi.co/api/v2/pokemon';
-const CACHE_VERSION = 'v5'; // mude o número se alterar o formato guardado
+const CACHE_VERSION = 'v6'; // mude o número se alterar o formato guardado
 
 export async function getPokemon(id) {
   const key = `poke:${CACHE_VERSION}:${id}`;
@@ -27,7 +27,7 @@ export async function getPokemon(id) {
   else if (artwork?.front_default) spriteKind = 'artwork';
   const pokemon = {
     id: data.id,
-    name: data.name,
+    name: data.species?.name ?? data.name,
     sprite,
     spriteShiny,
     spriteKind,
